@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  db-postgres:
+    image: postgres:15
+    container_name: postgres-db
+    environment:
+      - POSTGRES_DB=devportal_db
+      - POSTGRES_USER=usuario_admin
+      - POSTGRES_PASSWORD=senha_forte
+    ports:
+      - "5432:5432"
+
+  dev-portal:
+    build: .
+    container_name: dev-portal-app
+    depends_on:
+      - db-postgres
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db-postgres:5432/devportal_db
+      - SPRING_DATASOURCE_USERNAME=usuario_admin
+      - SPRING_DATASOURCE_PASSWORD=senha_forte
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    restart: always
