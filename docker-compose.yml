@@ -23,3 +23,10 @@ services:
       - SPRING_DATASOURCE_PASSWORD=senha_forte
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
     restart: always
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: mailhog
+    ports:
+      - "1025:1025" # Porta SMTP
+      - "8025:8025" # Interface Web para ver os e-mails
